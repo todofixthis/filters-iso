@@ -1,10 +1,6 @@
-<<<<<<< before updating
-# This repo's GitHub configuration, provisioned by the todofixthis module (ADR 005).
-=======
 # This repo's GitHub settings, provisioned by the todofixthis module
 # (ADR 025 in todofixthis/cookiecutter-py). The values this project owns live
 # in terraform.tfvars, which template updates leave alone.
->>>>>>> after updating
 terraform {
   required_version = ">= 1.9"
 
@@ -20,13 +16,6 @@ provider "github" {
   owner = "todofixthis"
 }
 
-<<<<<<< before updating
-module "repository" {
-  source = "github.com/todofixthis/terraform-github-repository?ref=v1.1.0"
-
-  description = "ISO extension for the Filters library"
-  name        = "filters-iso"
-=======
 variable "description" {
   description = "The repo's description on GitHub. A variable so this project can keep its own wording through template updates."
   type        = string
@@ -51,5 +40,4 @@ module "repository" {
   homepage_url = var.homepage_url
   name         = "filters-iso"
   topics       = var.topics
->>>>>>> after updating
 }
