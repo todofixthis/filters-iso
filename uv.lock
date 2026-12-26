@@ -760,7 +760,7 @@ dev = [
 requires-dist = [
     { name = "iso3166" },
     { name = "language-tags" },
-    { name = "phx-filters", specifier = ">=4.0.0a2" },
+    { name = "phx-filters", specifier = ">=4.0.0b1" },
     { name = "py-moneyed" },
 ]
 
