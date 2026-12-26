@@ -1,9 +1,10 @@
 ---
-status: Accepted
+status: Superseded
 date: 2026-11-20
 scope: [.gitignore, infra/]
 summary: Manage this repo's GitHub settings through todofixthis/terraform-github-repository from infra/github/, adopted by import ahead of cookiecutter-py shipping it, with local state, plans run by hand and applies from an up-to-date develop after merge; not by hand in the GitHub UI, and not waiting for the template.
 revisit-when: cookiecutter-py ships infra files to generated projects; a module bump or a change to infra/github/main.tf merges without a plan having been run; the state is lost, or a second machine or maintainer needs to plan.
+superseded-by: 7
 ---
 
 # 005: Manage GitHub settings with the todofixthis Terraform module

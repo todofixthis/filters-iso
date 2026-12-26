@@ -6,7 +6,9 @@ This is a `phx-filters` extension package. Read an existing filter before adding
 - register it as a `filters.extensions` entry point in `pyproject.toml`, named after the class;
 - add any third-party library it needs with `uv add --bounds major <package>`, and import that library inside `_apply`, so a project that never uses the filter doesn't load it; type-only imports go under `if TYPE_CHECKING:`, as the existing filters' do, and a library without type information needs an `ignore_missing_imports` mypy override, as `language_tags` has.
 
-The entry point and the filter's dependencies are this project's own content in the template-owned `pyproject.toml`, so edit them here.
+The entry point, the filter's dependencies and `[tool.uv]`'s `exclude-newer-package` are this project's own content in the template-owned `pyproject.toml`, so edit them here.
+
+`exclude-newer-package` exempts the todofixthis packages this project depends on from uv's 3-day wait for good (ADR 030 in todofixthis/cookiecutter-py), so keep each exemption after its release is 3 days old, despite `AGENTS.md`. Add one for any todofixthis package this project starts depending on.
 
 The filters' user docs are prose in todofixthis/filters' `docs/extension_filters.rst`. A new filter needs a section there and a bullet in this repo's `README.rst`; a changed one needs its section updated wherever the change shows there. Where this session doesn't have filters checked out, list the docs change under a "Docs for todofixthis/filters" heading in the PR description, and tell the person you're working with.
 
