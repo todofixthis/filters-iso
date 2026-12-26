@@ -15,18 +15,19 @@ packaging and type checking:
 
 Install phx-filters v4
 ----------------------
-ISO Filters v4 depends on ``phx-filters >= 4.0.0a2``. If your project pins
+ISO Filters v4 depends on ``phx-filters >= 4.0.0b1``. If your project pins
 phx-filters to v3, the install fails. pip prints the pin as your project
 writes it, so the requirement names in the first line vary. For example::
 
-   ERROR: Cannot install phx-filters-iso==4.0.0a1 and phx-filters<4 because these package versions have conflicting dependencies.
+   ERROR: Cannot install phx-filters-iso==4.0.0b1 and phx-filters<4 because these package versions have conflicting dependencies.
    ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
 
 uv reports::
 
-   error: No solution found when resolving dependencies
-     cause: Because only phx-filters-iso==4.0.0a1 is available and phx-filters-iso==4.0.0a1 depends on phx-filters>=4.0.0a2, we can conclude that all versions of phx-filters-iso depend on phx-filters>=4.0.0a2.
-            And because you require phx-filters<4 and phx-filters-iso, we can conclude that your requirements are unsatisfiable.
+   error: Failed to add dependencies
+     cause: No solution found when resolving dependencies
+     cause: Because phx-filters-iso>=4.0.0b1 depends on phx-filters>=4.0.0b1 and your project depends on phx-filters<4, we can conclude that your project and phx-filters-iso>=4.0.0b1 are incompatible.
+            And because your project depends on phx-filters-iso==4.0.0b1, we can conclude that your project's requirements are unsatisfiable.
 
 You may see no error at all. If you upgrade ISO Filters with a single
 ``pip install -U`` command, pip upgrades phx-filters to v4. If your requirements
@@ -34,12 +35,12 @@ file still pins phx-filters v3 and doesn't pin ISO Filters v4, the next
 ``pip install -r`` downgrades both packages back to v3, without an error.
 
 To fix the conflict or the downgrade, pin ISO Filters v4 in your requirements
-file or ``pyproject.toml``, for example ``phx-filters-iso>=4.0.0a1,<5``. Then
-remove your phx-filters pin, or change it to ``phx-filters>=4.0.0a2,<5``. Don't
+file or ``pyproject.toml``, for example ``phx-filters-iso>=4.0.0b1,<5``. Then
+remove your phx-filters pin, or change it to ``phx-filters>=4.0.0b1,<5``. Don't
 write ``phx-filters>=4,<5``. That range excludes the v4 pre-releases, so pip
 fails again::
 
-   ERROR: Could not find a version that satisfies the requirement phx-filters<5,>=4 (from versions: 2.0.0, 2.0.1, 2.0.2, 3.0.0, 3.0.1, 3.1.0, 3.2.0, 3.2.1, 3.3.0, 3.4.0, 3.5.0, 3.5.1, 3.6.0, 3.7.0, 4.0.0a1, 4.0.0a2)
+   ERROR: Could not find a version that satisfies the requirement phx-filters<5,>=4 (from versions: 2.0.0, 2.0.1, 2.0.2, 3.0.0, 3.0.1, 3.1.0, 3.2.0, 3.2.1, 3.3.0, 3.4.0, 3.5.0, 3.5.1, 3.6.0, 3.7.0, 4.0.0a1, 4.0.0a2, 4.0.0b1)
    ERROR: No matching distribution found for phx-filters<5,>=4
 
 Then upgrade your own use of phx-filters, following
@@ -55,11 +56,11 @@ behaves the same way.
 
 To install ISO Filters v4, name the version. With pip::
 
-   pip install phx-filters-iso==4.0.0a1
+   pip install phx-filters-iso==4.0.0b1
 
 With uv::
 
-   uv add phx-filters-iso==4.0.0a1
+   uv add phx-filters-iso==4.0.0b1
 
 Each command also installs a phx-filters v4 pre-release.
 
@@ -130,3 +131,36 @@ To fix the error, delete the ``# type: ignore[import-untyped]`` comment. If you
 silenced the error with an ``ignore_missing_imports`` override for
 ``filters_iso`` in your mypy configuration, mypy reports nothing. The override
 has no effect on a typed package, so you can delete it.
+
+4.0.0b1: phx-filters 4.0.0b1 is required
+----------------------------------------
+ISO Filters 4.0.0a1 accepted ``phx-filters >= 4.0.0a2``. ISO Filters 4.0.0b1 requires
+``phx-filters >= 4.0.0b1``, so upgrading from 4.0.0a1 also upgrades
+phx-filters.
+
+phx-filters 4.0.0b1 requires ``python-dateutil>=4,<5`` and
+``phx-class-registry>=6,<7``. phx-filters 4.0.0a2 required ``>=2,<3`` and
+``>=5,<6``. If your project, or a package it depends on, caps either package
+below the new version, the upgrade conflicts with that package. What you see
+depends on the tool:
+
+- ``uv add`` fails with ``No solution found when resolving dependencies``, and
+  names the package that holds the cap.
+- pip fails with ``ResolutionImpossible`` only if the cap is in the same
+  command, for example through ``-r requirements.txt``.
+- Otherwise pip installs ISO Filters 4.0.0b1 and prints
+  ``ERROR: pip's dependency resolver does not currently take into account all
+  the packages that are installed``. ``pip check`` then names the package it
+  broke.
+- ``uv pip install`` installs it and prints nothing. ``uv pip check`` then
+  names the package it broke.
+
+To fix it, upgrade or loosen the package that holds the cap, then install
+ISO Filters 4.0.0b1. If no release of that package lifts the cap, stay on the
+alphas until one does::
+
+   pip install 'phx-filters-iso==4.0.0a1' 'phx-filters==4.0.0a2'
+
+phx-filters' guide,
+`Upgrading to Filters v4 <https://filters.readthedocs.io/en/latest/upgrading_to_v4.html>`_,
+lists both dependency changes.
